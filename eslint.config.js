@@ -17,6 +17,11 @@ export default defineConfig([
       reactRefresh.configs.vite,
       eslintConfigPrettier,
     ],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+      '@typescript-eslint/no-unused-vars': 'off',
+    },
+
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,

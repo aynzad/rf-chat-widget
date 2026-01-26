@@ -1,22 +1,45 @@
-import { Button } from "@/components/ui/button";
+import { useState } from 'react';
+import { BotMessageSquareIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn, parseInlineStyle } from '@/lib/utils';
+import { Sheet, SheetTrigger, SheetContent } from '@/components/ui/sheet';
+import { PortalContainerProvider } from '@/components/portal-container-context';
+import ChatWidget from '@/components/chat-widget/chat-widget';
 
-  
-function App({
-  initialMessage = 'Hello, world!',
-}: {
-  initialMessage?: string;
-}) {
-  const handleClick = () => {
-    console.log('Button clicked');
-  };
+interface AppProps {
+  buttonStyle?: string;
+  buttonClass?: string;
+  dark?: boolean;
+}
+
+function App({ buttonStyle, buttonClass, dark }: AppProps) {
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(
+    null
+  );
 
   return (
-    <div className="p-4">
-      <h1 className="border-b border-dashed border-blue-500 pb-2.5 text-xl">
-        {initialMessage}
-      </h1>
-      <Button onClick={handleClick}>Click me???</Button>
-    </div>
+    <PortalContainerProvider value={portalContainer}>
+      <div className={cn(dark && 'dark')} ref={setPortalContainer}>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              className={cn(
+                'fixed right-4 bottom-4 rounded-full bg-violet-600 text-white hover:bg-violet-700',
+                buttonClass
+              )}
+              style={buttonStyle ? parseInlineStyle(buttonStyle) : undefined}
+              variant="default"
+              size="icon-xl"
+            >
+              <BotMessageSquareIcon />
+            </Button>
+          </SheetTrigger>
+          <SheetContent className="md:max-w-1/3" showCloseButton={false}>
+            <ChatWidget />
+          </SheetContent>
+        </Sheet>
+      </div>
+    </PortalContainerProvider>
   );
 }
 

@@ -1,37 +1,28 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { resolve } from 'path';
+import { readFileSync, writeFileSync } from 'fs';
 
-// Plugin to generate index.html in dist folder
-function generateHtmlPlugin(): Plugin {
-  return {
-    name: 'generate-html',
-    generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'index.html',
-        source: `<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RF Chat Widget - Example</title>
-    <link rel="stylesheet" href="./rf-chat-widget.css" />
-  </head>
-  <body>
-    <ai-chat-widget initial-message="Welcome! How can I assist you today?"></ai-chat-widget>
-    <script src="./index.umd.js"></script>
-  </body>
-</html>`,
-      });
-    },
-  };
-}
+// Plugin to transform and copy index.html to dist
+const copyIndexHtml = () => ({
+  name: 'copy-index-html',
+  writeBundle() {
+    // Read the HTML file
+    const html = readFileSync(resolve(__dirname, 'index.html'), 'utf-8');
+    // Replace the development script with production bundle
+    const transformed = html.replace(
+      /<script type="module" src="\/src\/web-components\.ts"><\/script>/,
+      '<script src="./index.umd.js"></script>'
+    );
+    // Write the transformed HTML to dist
+    writeFileSync(resolve(__dirname, 'dist/index.html'), transformed);
+  },
+});
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), generateHtmlPlugin()],
+  plugins: [react(), tailwindcss(), copyIndexHtml()],
   define: {
     'process.env.NODE_ENV': JSON.stringify('production'),
   },
