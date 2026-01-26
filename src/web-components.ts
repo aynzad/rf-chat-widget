@@ -22,6 +22,39 @@ WebChatWidget.prototype.connectedCallback = function () {
   style.textContent = cssText;
   this.shadowRoot?.prepend(style);
 
+  // Auto-compensate for non-standard html font-size (e.g., 62.5% = 10px)
+  // This ensures rem-based Tailwind utilities render at correct sizes
+  const htmlFontSize = parseFloat(
+    getComputedStyle(document.documentElement).fontSize
+  );
+  const expectedFontSize = 16; // Standard browser default
+  if (htmlFontSize !== expectedFontSize && htmlFontSize > 0) {
+    const scale = expectedFontSize / htmlFontSize;
+    (this as HTMLElement).style.zoom = String(scale);
+  }
+
+  // Fix rem units in Shadow DOM - set font-size on shadow root's document element
+  // This establishes a rem context independent of the parent document's 10px base
+  if (this.shadowRoot) {
+    // Create a style element to override rem calculations
+    const remFixStyle = document.createElement('style');
+    remFixStyle.textContent = `
+      :host {
+        font-size: 16px !important;
+      }
+      :host > * {
+        font-size: 16px !important;
+      }
+    `;
+    this.shadowRoot.appendChild(remFixStyle);
+
+    // Also set font-size directly on the root element if it exists
+    const rootElement = this.shadowRoot.firstElementChild as HTMLElement;
+    if (rootElement && rootElement !== style && rootElement !== remFixStyle) {
+      rootElement.style.fontSize = '16px';
+    }
+  }
+
   // Fix wheel scrolling in Shadow DOM
   // Chrome doesn't properly handle native scroll for wheel events targeting
   // elements inside Shadow DOM when the scroll container is an ancestor

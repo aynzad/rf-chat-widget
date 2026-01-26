@@ -6,7 +6,12 @@
 
 :host {
   font-family: 'Inter', sans-serif;
+  font-size: 16px;
   display: block;
+}
+
+:root {
+  font-size: 16px;
 }
 
 /* Ensure all elements have proper box-sizing and scrolling behavior */
