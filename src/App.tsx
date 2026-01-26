@@ -24,7 +24,7 @@ function App({ buttonStyle, buttonClass, dark }: AppProps) {
           <SheetTrigger asChild>
             <Button
               className={cn(
-                'fixed right-4 bottom-4 rounded-full bg-violet-600 text-white hover:bg-violet-700',
+                'fixed right-4 bottom-4 z-1000 rounded-full bg-violet-600 text-white hover:bg-violet-700',
                 buttonClass
               )}
               style={buttonStyle ? parseInlineStyle(buttonStyle) : undefined}
