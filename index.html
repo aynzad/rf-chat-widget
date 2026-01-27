@@ -13,15 +13,54 @@
     <style>
       html {
         font-size: 62.5%;
+        margin: 0;
+        padding: 0;
       }
     </style>
   </head>
-  <body style="background-color: #f0f0f0; font-family: 'Merriweather', serif">
+  <body
+    style="
+      background-color: #f0f0f0;
+      font-family: 'Merriweather', serif;
+      margin: 0;
+      padding: 0;
+    "
+  >
     <ai-chat-widget
       dark="true"
       button-style="right: 2em; bottom: 2em"
+      header-height="65px"
     ></ai-chat-widget>
-
+    <header
+      style="
+        background-color: #2d2d2d;
+        color: #fff;
+        height: 65px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 800;
+        width: 100%;
+      "
+    >
+      <nav
+        style="
+          max-width: 980px;
+          margin: 0 auto;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <h1>Lorem Ipsum</h1>
+        <ul style="display: flex; gap: 10px">
+          <li style="list-style: none">Home</li>
+          <li style="list-style: none">About</li>
+          <li style="list-style: none">Contact</li>
+        </ul>
+      </nav>
+    </header>
     <main style="max-width: 980px; margin: 0 auto; margin-top: 100px">
       <h1 style="font-size: 48px; margin-bottom: 20px">Lorem Ipsum</h1>
       <h4 style="font-size: 24px; margin-bottom: 12px">

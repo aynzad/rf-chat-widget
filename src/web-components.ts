@@ -6,8 +6,8 @@ import cssText from './index.css?inline';
 const WebChatWidget = r2wc(App, {
   props: {
     buttonStyle: 'string',
-    buttonClass: 'string',
     dark: 'boolean',
+    headerHeight: 'string',
   },
   shadow: 'open',
 });
@@ -28,9 +28,17 @@ WebChatWidget.prototype.connectedCallback = function () {
     getComputedStyle(document.documentElement).fontSize
   );
   const expectedFontSize = 16; // Standard browser default
+  let scale = 1;
   if (htmlFontSize !== expectedFontSize && htmlFontSize > 0) {
-    const scale = expectedFontSize / htmlFontSize;
+    scale = expectedFontSize / htmlFontSize;
     (this as HTMLElement).style.zoom = String(scale);
+  }
+
+  // Set CSS variable for zoom scale so components can compensate for fixed positioning
+  if (this.shadowRoot) {
+    const scaleStyle = document.createElement('style');
+    scaleStyle.textContent = `:host { --zoom-scale: ${scale}; }`;
+    this.shadowRoot.appendChild(scaleStyle);
   }
 
   // Fix rem units in Shadow DOM - set font-size on shadow root's document element

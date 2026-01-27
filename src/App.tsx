@@ -8,11 +8,11 @@ import ChatWidget from '@/components/chat-widget/chat-widget';
 
 interface AppProps {
   buttonStyle?: string;
-  buttonClass?: string;
   dark?: boolean;
+  headerHeight?: string;
 }
 
-function App({ buttonStyle, buttonClass, dark }: AppProps) {
+function App({ buttonStyle, dark, headerHeight }: AppProps) {
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(
     null
   );
@@ -23,10 +23,7 @@ function App({ buttonStyle, buttonClass, dark }: AppProps) {
         <Sheet>
           <SheetTrigger asChild>
             <Button
-              className={cn(
-                'fixed right-4 bottom-4 z-1000 rounded-full bg-violet-600 text-white hover:bg-violet-700',
-                buttonClass
-              )}
+              className="fixed right-4 bottom-4 z-1000 rounded-full bg-violet-600 text-white hover:bg-violet-700"
               style={buttonStyle ? parseInlineStyle(buttonStyle) : undefined}
               variant="default"
               size="icon-xl"
@@ -34,7 +31,11 @@ function App({ buttonStyle, buttonClass, dark }: AppProps) {
               <BotMessageSquareIcon />
             </Button>
           </SheetTrigger>
-          <SheetContent className="md:max-w-1/3" showCloseButton={false}>
+          <SheetContent
+            className="md:max-w-1/3"
+            showCloseButton={false}
+            headerHeight={headerHeight}
+          >
             <ChatWidget />
           </SheetContent>
         </Sheet>
