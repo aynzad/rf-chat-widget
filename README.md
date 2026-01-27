@@ -1,6 +1,6 @@
 # RF Chat Widget
 
-A React-based AI chat widget packaged as a web component for easy integration into any web application.
+A React-based AI chat widget packaged as a web component for easy integration into any web application. [see the live demo here 🚀](https://rf-chat-widget.vercel.app/)
 
 ## Features
 
